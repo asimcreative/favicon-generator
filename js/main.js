@@ -1,7 +1,10 @@
 import { contrastRatio } from './lib/color.js';
 import { MASTER_SIZE } from './lib/sizes.js';
+import { formatBytes } from './lib/text.js';
+import { showToast } from './ui/dom.js';
 import { DEFAULT_DESIGN, bindColorFields, readDesign, updateControls, writeDesign } from './ui/form.js';
 import { drawMaster, paint } from './ui/render.js';
+import { bindImageInput, loadImageFile } from './ui/source.js';
 import { initTheme } from './ui/theme.js';
 
 initTheme(/** @type {HTMLButtonElement | null} */ (document.getElementById('theme-toggle')));
@@ -9,6 +12,11 @@ initTheme(/** @type {HTMLButtonElement | null} */ (document.getElementById('them
 const form = /** @type {HTMLFormElement} */ (document.getElementById('design-form'));
 const masterCanvas = /** @type {HTMLCanvasElement} */ (document.getElementById('master-canvas'));
 const note = /** @type {HTMLElement} */ (document.getElementById('design-note'));
+const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer'));
+const imageInfo = /** @type {HTMLElement} */ (document.getElementById('image-info'));
+
+/** @type {import('./ui/source.js').LoadedImage | null} */
+let source = null;
 
 /** @type {import('./ui/form.js').Design} */
 let design = { ...DEFAULT_DESIGN };
@@ -22,7 +30,7 @@ function scheduleRender() {
 }
 
 function render() {
-  const master = drawMaster(design, null, MASTER_SIZE);
+  const master = drawMaster(design, source, MASTER_SIZE);
   paint(masterCanvas, master);
   masterCanvas.setAttribute('aria-label', describe());
   note.textContent = designNote();
@@ -32,6 +40,9 @@ function render() {
 function describe() {
   const shape = design.shape === 'rounded' ? 'rounded square' : design.shape;
   const background = design.transparent ? 'transparent background' : `${design.bgColor} background`;
+  if (design.mode === 'image') {
+    return source ? `Favicon preview: ${source.name} on a ${shape}, ${background}` : `Favicon preview: no image chosen yet`;
+  }
   return design.text
     ? `Favicon preview: "${design.text}" in ${design.textColor} on a ${shape}, ${background}`
     : `Favicon preview: empty ${shape}, ${background}`;
@@ -39,6 +50,13 @@ function describe() {
 
 /** Hints shown under the form, read out politely by screen readers. */
 function designNote() {
+  if (design.mode === 'image') {
+    if (!source) return 'Choose, drop or paste an image to start.';
+    if (!source.vector && Math.min(source.width, source.height) < 180) {
+      return `This image is ${source.width} x ${source.height} px. Larger icons will look soft; 512 px or more is best.`;
+    }
+    return '';
+  }
   if (!design.text) return 'Type a letter or pick an emoji to see it on the icon.';
   if (!design.transparent) {
     const ratio = contrastRatio(design.textColor, design.bgColor);
@@ -66,6 +84,55 @@ form.querySelectorAll('[data-pick]').forEach((button) => {
   });
 });
 
+/** @param {string} message */
+function announce(message) {
+  announcer.textContent = '';
+  requestAnimationFrame(() => {
+    announcer.textContent = message;
+  });
+}
+
+/** @param {import('./ui/source.js').LoadedImage | null} next */
+function setSource(next) {
+  if (source && source !== next) URL.revokeObjectURL(source.url);
+  source = next;
+
+  imageInfo.hidden = !source;
+  if (source) {
+    /** @type {HTMLImageElement} */ (document.getElementById('image-thumb')).src = source.url;
+    /** @type {HTMLElement} */ (document.getElementById('image-name')).textContent = source.name;
+    /** @type {HTMLElement} */ (document.getElementById('image-meta')).textContent =
+      source.vector
+        ? `SVG, scales to any size, ${formatBytes(source.bytes)}`
+        : `${source.width} x ${source.height} px, ${formatBytes(source.bytes)}`;
+  }
+}
+
+bindImageInput({
+  input: /** @type {HTMLInputElement} */ (document.getElementById('f-file')),
+  zone: /** @type {HTMLElement} */ (document.getElementById('dropzone')),
+  onFile: async (file) => {
+    try {
+      setSource(await loadImageFile(file));
+      const imageMode = /** @type {HTMLInputElement} */ (form.querySelector('input[name="mode"][value="image"]'));
+      imageMode.checked = true;
+      update();
+      announce(`Loaded ${file.name || 'image'}. The preview now uses it.`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Could not load that image.';
+      showToast(message, 'bad');
+      announce(message);
+    }
+  },
+});
+
+document.getElementById('image-remove')?.addEventListener('click', () => {
+  setSource(null);
+  update();
+  announce('Image removed.');
+  /** @type {HTMLElement} */ (document.querySelector('.file-btn input')).focus();
+});
+
 document.getElementById('reset-design')?.addEventListener('click', () => {
   writeDesign(form, DEFAULT_DESIGN);
   update();
@@ -80,3 +147,5 @@ document.querySelectorAll('input[name="stage"]').forEach((input) => {
 
 writeDesign(form, DEFAULT_DESIGN);
 update();
+// Draw once right away so the preview is ready even if frames are paused.
+render();

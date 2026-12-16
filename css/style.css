@@ -1273,3 +1273,8 @@ fieldset + fieldset,
     display: none;
   }
 }
+
+.field .file-btn {
+  display: inline-flex;
+  margin-bottom: 0;
+}

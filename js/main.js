@@ -1,7 +1,8 @@
 import { contrastRatio } from './lib/color.js';
 import { MASTER_SIZE } from './lib/sizes.js';
 import { formatBytes } from './lib/text.js';
-import { showToast } from './ui/dom.js';
+import { debounce, downloadFile, showToast } from './ui/dom.js';
+import { encodeImages, renderFileList } from './ui/export.js';
 import { DEFAULT_DESIGN, bindColorFields, readDesign, updateControls, writeDesign } from './ui/form.js';
 import { renderSet, renderStrip, renderTabs } from './ui/preview.js';
 import { paint } from './ui/render.js';
@@ -16,6 +17,7 @@ const note = /** @type {HTMLElement} */ (document.getElementById('design-note'))
 const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer'));
 const imageInfo = /** @type {HTMLElement} */ (document.getElementById('image-info'));
 const sizeStrip = /** @type {HTMLElement} */ (document.getElementById('size-strip'));
+const fileList = /** @type {HTMLElement} */ (document.getElementById('file-list'));
 
 /** @type {import('./ui/source.js').LoadedImage | null} */
 let source = null;
@@ -24,6 +26,29 @@ let source = null;
 let design = { ...DEFAULT_DESIGN };
 
 let frame = 0;
+
+/** @type {import('./ui/export.js').OutputFile[]} */
+let files = [];
+/** Increases on every render so slow encodes for old designs are dropped. */
+let generation = 0;
+
+const encode = debounce(async (/** @type {import('./ui/preview.js').RenderedIcon[]} */ icons, /** @type {number} */ gen) => {
+  try {
+    const images = await encodeImages(icons);
+    if (gen !== generation) return;
+    files = images;
+    renderFileList(fileList, files, saveFile);
+  } catch (error) {
+    if (gen !== generation) return;
+    showToast(error instanceof Error ? error.message : 'Could not create the files', 'bad');
+  }
+}, 180);
+
+/** @param {import('./ui/export.js').OutputFile} file */
+function saveFile(file) {
+  downloadFile(file.bytes, file.name, file.type);
+  announce(`Downloading ${file.name}.`);
+}
 
 /** Redraws at most once per animation frame while sliders move. */
 function scheduleRender() {
@@ -36,6 +61,9 @@ function render() {
   paint(masterCanvas, master);
   renderStrip(sizeStrip, icons);
   renderTabs(icons, 'My Website');
+  generation += 1;
+  fileList.setAttribute('aria-busy', 'true');
+  encode(icons, generation);
   masterCanvas.setAttribute('aria-label', describe());
   note.textContent = designNote();
 }

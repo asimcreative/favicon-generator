@@ -141,3 +141,20 @@ export function downscaleSteps(from, to) {
   if (steps[steps.length - 1] !== to) steps.push(to);
   return steps;
 }
+
+/**
+ * Padding to use for the content so it stays clear of the corners: a
+ * circle or strongly rounded square cuts into the padded box, so a little
+ * extra is added for those shapes. Image fills ("cover") ignore this.
+ *
+ * @param {string} shape
+ * @param {number} roundness  0 to 50
+ * @param {number} padding    Percent chosen by the visitor.
+ */
+export function contentPadding(shape, roundness, padding) {
+  const base = clamp(padding, 0, 40);
+  let extra = 0;
+  if (shape === 'circle') extra = 8;
+  else if (shape === 'rounded') extra = clamp(roundness, 0, 50) * 0.15;
+  return Math.min(40, base + extra);
+}

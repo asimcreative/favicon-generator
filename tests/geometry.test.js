@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   centeredTextOrigin,
   clamp,
+  contentPadding,
   downscaleSteps,
   fitFontSize,
   fitRect,
@@ -85,4 +86,12 @@ test('downscaleSteps halves until the target', () => {
   assert.deepEqual(downscaleSteps(512, 512), [512]);
   assert.deepEqual(downscaleSteps(100, 200), [200]);
   assert.throws(() => downscaleSteps(512, 0), /positive/);
+});
+
+test('contentPadding keeps content clear of round corners', () => {
+  assert.equal(contentPadding('square', 22, 10), 10);
+  assert.equal(contentPadding('circle', 0, 10), 18);
+  assert.equal(contentPadding('rounded', 20, 10), 13);
+  assert.equal(contentPadding('rounded', 0, 0), 0);
+  assert.equal(contentPadding('circle', 0, 39), 40, 'capped at 40');
 });

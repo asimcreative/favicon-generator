@@ -1282,3 +1282,88 @@ fieldset + fieldset,
 .size-strip .ios-mask {
   border-radius: 22.5%;
 }
+
+/* ---------- How to use ---------- */
+
+.guide {
+  margin-top: clamp(48px, 8vw, 80px);
+}
+
+.guide h2 {
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.steps h3 {
+  font-size: 1rem;
+}
+
+.steps p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.faq-title {
+  margin-top: 40px;
+}
+
+.faq {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.faq details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+}
+
+.faq summary {
+  padding: 14px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq summary:hover {
+  color: var(--accent-ink);
+}
+
+.faq details p {
+  padding: 0 18px 16px;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}

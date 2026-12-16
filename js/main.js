@@ -3,7 +3,8 @@ import { MASTER_SIZE } from './lib/sizes.js';
 import { formatBytes } from './lib/text.js';
 import { showToast } from './ui/dom.js';
 import { DEFAULT_DESIGN, bindColorFields, readDesign, updateControls, writeDesign } from './ui/form.js';
-import { drawMaster, paint } from './ui/render.js';
+import { renderSet, renderStrip, renderTabs } from './ui/preview.js';
+import { paint } from './ui/render.js';
 import { bindImageInput, loadImageFile } from './ui/source.js';
 import { initTheme } from './ui/theme.js';
 
@@ -14,6 +15,7 @@ const masterCanvas = /** @type {HTMLCanvasElement} */ (document.getElementById('
 const note = /** @type {HTMLElement} */ (document.getElementById('design-note'));
 const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer'));
 const imageInfo = /** @type {HTMLElement} */ (document.getElementById('image-info'));
+const sizeStrip = /** @type {HTMLElement} */ (document.getElementById('size-strip'));
 
 /** @type {import('./ui/source.js').LoadedImage | null} */
 let source = null;
@@ -30,8 +32,10 @@ function scheduleRender() {
 }
 
 function render() {
-  const master = drawMaster(design, source, MASTER_SIZE);
+  const { master, icons } = renderSet(design, source, MASTER_SIZE);
   paint(masterCanvas, master);
+  renderStrip(sizeStrip, icons);
+  renderTabs(icons, 'My Website');
   masterCanvas.setAttribute('aria-label', describe());
   note.textContent = designNote();
 }

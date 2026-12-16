@@ -1278,3 +1278,7 @@ fieldset + fieldset,
   display: inline-flex;
   margin-bottom: 0;
 }
+
+.size-strip .ios-mask {
+  border-radius: 22.5%;
+}

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favicon Generator: PNG, favicon.ico and webmanifest from an image, text or emoji</title>
+  <meta name="description" content="Make a complete favicon set from an image, text or emoji. Download PNG sizes, a multi-size favicon.ico, site.webmanifest and the link tags as one zip. Runs entirely in your browser.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/favicon-generator/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('fg-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M9 16.5v-9h6M9 12h4.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.5 6.5l-11 11M6.5 6.5l11 11"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4M7 8.5l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5V15M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5Z"/><path d="M14 3.5V8h4.5M11 6h1.5M11 9h1.5M11 12h1.5M10.5 15h2.5v2.5h-2.5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 9.4a15 15 0 0 1 4.3-2.8M22 9.4A15 15 0 0 0 11 5.6M12 20h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 9 4.5-9 4.5L3 8l9-4.5Z"/><path d="m3 12 9 4.5 9-4.5M3 16l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5h6V7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 8.5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.3M14.3 8.3C15.1 7.5 16.1 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#editor">Skip to the editor</a>
+
+  <noscript>
+    <div class="noscript-banner">This tool needs JavaScript. Everything runs locally in your browser; nothing is uploaded.</div>
+  </noscript>
+
+  <div class="file-banner" id="file-banner" hidden>
+    This page uses JavaScript modules, which browsers do not load from <code>file://</code>.
+    Run <code>npx serve .</code> in this folder and open the address it prints.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Favicon Generator, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-name">Favicon Generator <span>by Asim Saleem</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/asimcreative/favicon-generator" aria-label="Source code on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Favicon Generator</p>
+      <h1 id="hero-title">Every favicon size, <span class="accent">made in your browser</span></h1>
+      <p class="lede">
+        Start from an image, a few letters or an emoji. Get the PNG sizes, a multi-size
+        <code>favicon.ico</code>, a <code>site.webmanifest</code> and the <code>&lt;link&gt;</code> tags, ready to drop into any site.
+      </p>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> No uploads, nothing leaves your browser</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> ICO, PNG, manifest and zip</li>
+      </ul>
+    </section>
+
+    <div class="wrap workspace">
+      <section class="panel editor" id="editor" aria-labelledby="editor-title" tabindex="-1">
+        <div class="panel-title">
+          <h2 id="editor-title">Design</h2>
+          <button class="btn btn-ghost btn-sm" type="button" id="reset-design"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Reset</button>
+        </div>
+
+        <form id="design-form" novalidate autocomplete="off">
+          <fieldset class="field">
+            <legend>Start from</legend>
+            <div class="segmented">
+              <label><input type="radio" name="mode" value="text" checked><span>Text or emoji</span></label>
+              <label><input type="radio" name="mode" value="image"><span>Image</span></label>
+            </div>
+          </fieldset>
+
+          <div class="mode-group" id="text-controls">
+            <div class="field">
+              <label for="f-text">Text or emoji</label>
+              <input class="input input-lg" id="f-text" name="text" type="text" maxlength="40" value="A" spellcheck="false" aria-describedby="text-hint">
+              <p class="hint" id="text-hint">Up to 3 characters. A single letter or emoji reads best at 16 pixels.</p>
+              <div class="emoji-row" role="group" aria-label="Quick picks">
+                <button class="emoji-btn" type="button" data-pick="🚀" aria-label="Use rocket emoji">🚀</button>
+                <button class="emoji-btn" type="button" data-pick="⭐" aria-label="Use star emoji">⭐</button>
+                <button class="emoji-btn" type="button" data-pick="🔥" aria-label="Use fire emoji">🔥</button>
+                <button class="emoji-btn" type="button" data-pick="💡" aria-label="Use light bulb emoji">💡</button>
+                <button class="emoji-btn" type="button" data-pick="☕" aria-label="Use coffee emoji">☕</button>
+                <button class="emoji-btn" type="button" data-pick="🌿" aria-label="Use leaf emoji">🌿</button>
+                <button class="emoji-btn" type="button" data-pick="⚡" aria-label="Use lightning emoji">⚡</button>
+                <button class="emoji-btn" type="button" data-pick="🎯" aria-label="Use target emoji">🎯</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-font">Font</label>
+                <select class="select" id="f-font" name="font">
+                  <option value="sans" selected>Sans serif</option>
+                  <option value="serif">Serif</option>
+                  <option value="mono">Monospace</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="condensed">Condensed</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-weight">Weight</label>
+                <select class="select" id="f-weight" name="weight">
+                  <option value="400">Regular</option>
+                  <option value="500">Medium</option>
+                  <option value="600">Semibold</option>
+                  <option value="700">Bold</option>
+                  <option value="800" selected>Extra bold</option>
+                  <option value="900">Black</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-text-color">Text colour</label>
+              <div class="color-field">
+                <input class="swatch" type="color" id="f-text-color-picker" value="#02130d" aria-label="Pick the text colour">
+                <input class="input mono" id="f-text-color" name="textColor" type="text" value="#02130d" maxlength="7" spellcheck="false" aria-describedby="text-color-hint">
+              </div>
+              <p class="hint" id="text-color-hint">Hex, like <code>#02130d</code>. Click the swatch to pick.</p>
+            </div>
+          </div>
+
+          <div class="mode-group" id="image-controls" hidden>
+            <div class="field">
+              <span class="label" id="image-label">Image</span>
+              <div class="dropzone" id="dropzone" aria-labelledby="image-label">
+                <svg class="icon dropzone-icon" aria-hidden="true"><use href="#i-upload"/></svg>
+                <p><strong>Drop an image here</strong>, paste one, or</p>
+                <label class="btn btn-ghost btn-sm file-btn">
+                  <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+                  <span>Choose a file</span>
+                  <input type="file" id="f-file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif,image/avif,image/bmp" class="sr-only">
+                </label>
+                <p class="hint">PNG, JPG, SVG, WebP or GIF. Square and at least 512 px works best. The file stays on your device.</p>
+              </div>
+              <div class="image-info" id="image-info" hidden>
+                <img id="image-thumb" alt="" width="48" height="48">
+                <div>
+                  <strong id="image-name"></strong>
+                  <span id="image-meta"></span>
+                </div>
+                <button class="icon-btn" type="button" id="image-remove" aria-label="Remove image">
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Fit</legend>
+              <div class="segmented">
+                <label><input type="radio" name="fit" value="contain" checked><span>Fit whole image</span></label>
+                <label><input type="radio" name="fit" value="cover"><span>Fill and crop</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="f-padding">Padding <output class="range-value" id="padding-out" for="f-padding">12%</output></label>
+            <input class="range" id="f-padding" name="padding" type="range" min="0" max="30" step="1" value="12">
+          </div>
+
+          <fieldset class="field">
+            <legend>Background</legend>
+            <div class="color-field">
+              <input class="swatch" type="color" id="f-bg-color-picker" value="#00dca0" aria-label="Pick the background colour">
+              <input class="input mono" id="f-bg-color" name="bgColor" type="text" value="#00dca0" maxlength="7" spellcheck="false" aria-label="Background colour, hex">
+            </div>
+            <label class="check check-spaced"><input type="checkbox" name="transparent" id="f-transparent"> Transparent background</label>
+          </fieldset>
+
+          <fieldset class="field" id="shape-field">
+            <legend>Shape</legend>
+            <div class="segmented">
+              <label><input type="radio" name="shape" value="square"><span>Square</span></label>
+              <label><input type="radio" name="shape" value="rounded" checked><span>Rounded</span></label>
+              <label><input type="radio" name="shape" value="circle"><span>Circle</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="roundness-field">
+            <label for="f-roundness">Corner radius <output class="range-value" id="roundness-out" for="f-roundness">22%</output></label>
+            <input class="range" id="f-roundness" name="roundness" type="range" min="0" max="50" step="1" value="22">
+          </div>
+
+          <p class="note" id="design-note" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel-title">
+          <h2 id="preview-title">Preview</h2>
+          <fieldset>
+            <legend class="sr-only">Preview background</legend>
+            <div class="segmented segmented-sm">
+              <label><input type="radio" name="stage" value="checker" checked><span>Grid</span></label>
+              <label><input type="radio" name="stage" value="light"><span>Light</span></label>
+              <label><input type="radio" name="stage" value="dark"><span>Dark</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="stage" id="stage" data-bg="checker">
+          <canvas id="master-canvas" width="512" height="512" role="img" aria-label="Large preview of your favicon"></canvas>
+        </div>
+
+        <h3 class="sub-title">Actual pixel sizes</h3>
+        <ul class="size-strip" id="size-strip" aria-label="Icon at each size"></ul>
+
+        <h3 class="sub-title">In a browser tab</h3>
+        <div class="tabs-demo" aria-hidden="true">
+          <div class="tab-bar tab-bar-light">
+            <div class="tab-mock"><img class="tab-icon" alt="" width="16" height="16"><span class="tab-title">My Website</span><svg class="icon"><use href="#i-x"/></svg></div>
+          </div>
+          <div class="tab-bar tab-bar-dark">
+            <div class="tab-mock"><img class="tab-icon" alt="" width="16" height="16"><span class="tab-title">My Website</span><svg class="icon"><use href="#i-x"/></svg></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap files-section" aria-labelledby="files-title">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="files-title">Your favicon set</h2>
+            <p class="panel-sub">Download everything as one zip, or pick single files.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="download-zip" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-zip"/></svg>Download all (.zip)
+          </button>
+        </div>
+        <ul class="file-list" id="file-list" aria-busy="true"></ul>
+      </div>
+    </section>
+
+    <section class="wrap install-section" aria-labelledby="install-title">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="install-title">Manifest and <code>&lt;head&gt;</code> tags</h2>
+            <p class="panel-sub">Fill in your site details. The manifest and tags update as you type and are included in the zip.</p>
+          </div>
+        </div>
+
+        <div class="install-grid">
+          <form id="head-form" novalidate autocomplete="off">
+            <div class="field">
+              <label for="h-name">Site or app name</label>
+              <input class="input" id="h-name" name="name" type="text" maxlength="80" placeholder="My Website">
+            </div>
+            <div class="field">
+              <label for="h-short">Short name <span class="optional">(home screen label)</span></label>
+              <input class="input" id="h-short" name="shortName" type="text" maxlength="30" placeholder="Same as the name">
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="h-theme">Theme colour</label>
+                <div class="color-field">
+                  <input class="swatch" type="color" id="h-theme-picker" value="#00dca0" aria-label="Pick the theme colour">
+                  <input class="input mono" id="h-theme" name="themeColor" type="text" value="#00dca0" maxlength="7" spellcheck="false">
+                </div>
+              </div>
+              <div class="field">
+                <label for="h-bg">Splash background</label>
+                <div class="color-field">
+                  <input class="swatch" type="color" id="h-bg-picker" value="#00dca0" aria-label="Pick the splash background colour">
+                  <input class="input mono" id="h-bg" name="backgroundColor" type="text" value="#00dca0" maxlength="7" spellcheck="false">
+                </div>
+              </div>
+            </div>
+            <p class="hint">Both follow the icon background until you change them.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label for="h-display">Display</label>
+                <select class="select" id="h-display" name="display">
+                  <option value="standalone" selected>Standalone</option>
+                  <option value="minimal-ui">Minimal UI</option>
+                  <option value="fullscreen">Fullscreen</option>
+                  <option value="browser">Browser</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="h-path">Icon folder</label>
+                <input class="input mono" id="h-path" name="basePath" type="text" maxlength="200" placeholder="/" spellcheck="false" aria-describedby="h-path-hint">
+              </div>
+            </div>
+            <p class="hint" id="h-path-hint">Where the files will live on your server. Leave empty for the site root.</p>
+          </form>
+
+          <div class="code-blocks">
+            <div class="code-head">
+              <h3>HTML for your <code>&lt;head&gt;</code></h3>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-tags"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+            </div>
+            <pre class="code" id="tags-code" tabindex="0" aria-label="Link tags for the head of your page"><code></code></pre>
+
+            <div class="code-head">
+              <h3><code>site.webmanifest</code></h3>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-manifest"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+            </div>
+            <pre class="code" id="manifest-code" tabindex="0" aria-label="Contents of site.webmanifest"><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>Everything runs in your browser. Your image and text never leave this page, nothing is stored on a server and there is no tracking.</span>
+      </p>
+      <p>
+        Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>
+        &middot; <a href="https://github.com/asimcreative/favicon-generator">Source on GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-banner').hidden = false;
+    }
+  </script>
+</body>
+</html>

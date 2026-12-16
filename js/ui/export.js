@@ -84,7 +84,9 @@ export function renderFileList(list, files, onDownload) {
     ...files.map((file) => {
       let thumb;
       if (file.canvas) {
-        const img = /** @type {HTMLImageElement} */ (el('img', { alt: '', width: 32, height: 32 }));
+        // Never upscale: the 16 px icon is shown at its real size.
+        const side = Math.min(file.canvas.width, 32);
+        const img = /** @type {HTMLImageElement} */ (el('img', { alt: '', width: side, height: side }));
         img.src = file.canvas.toDataURL('image/png');
         thumb = el('span', { class: 'file-thumb' }, img);
       } else {

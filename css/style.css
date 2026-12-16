@@ -851,8 +851,11 @@ fieldset + fieldset,
   font-size: 0.82rem;
 }
 
-.check-spaced {
+.field .check-spaced {
+  display: flex;
   margin-top: 12px;
+  margin-bottom: 0;
+  font-weight: 500;
 }
 
 /* Colour: native swatch plus a hex text field */
@@ -1199,12 +1202,10 @@ fieldset + fieldset,
 
 .file-name {
   display: block;
-  overflow: hidden;
   font-family: var(--mono);
   font-size: 0.85rem;
   font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .file-meta {

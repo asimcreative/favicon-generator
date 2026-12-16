@@ -1,13 +1,15 @@
 import { contrastRatio } from './lib/color.js';
 import { MASTER_SIZE } from './lib/sizes.js';
 import { formatBytes } from './lib/text.js';
-import { debounce, downloadFile, showToast } from './ui/dom.js';
+import { copyText, debounce, downloadFile, showToast } from './ui/dom.js';
 import { encodeImages, renderFileList } from './ui/export.js';
 import { DEFAULT_DESIGN, bindColorFields, readDesign, updateControls, writeDesign } from './ui/form.js';
 import { renderSet, renderStrip, renderTabs } from './ui/preview.js';
 import { paint } from './ui/render.js';
 import { bindImageInput, loadImageFile } from './ui/source.js';
 import { initTheme } from './ui/theme.js';
+import { linkTags, manifestJson } from './lib/head.js';
+import { displayName, followBackground, readHead, textFiles, trackEdits } from './ui/head-form.js';
 
 initTheme(/** @type {HTMLButtonElement | null} */ (document.getElementById('theme-toggle')));
 
@@ -18,6 +20,9 @@ const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer
 const imageInfo = /** @type {HTMLElement} */ (document.getElementById('image-info'));
 const sizeStrip = /** @type {HTMLElement} */ (document.getElementById('size-strip'));
 const fileList = /** @type {HTMLElement} */ (document.getElementById('file-list'));
+const headForm = /** @type {HTMLFormElement} */ (document.getElementById('head-form'));
+const tagsCode = /** @type {HTMLElement} */ (document.querySelector('#tags-code code'));
+const manifestCode = /** @type {HTMLElement} */ (document.querySelector('#manifest-code code'));
 
 /** @type {import('./ui/source.js').LoadedImage | null} */
 let source = null;
@@ -28,7 +33,11 @@ let design = { ...DEFAULT_DESIGN };
 let frame = 0;
 
 /** @type {import('./ui/export.js').OutputFile[]} */
-let files = [];
+let imageFiles = [];
+/** @type {import('./lib/head.js').HeadOptions} */
+let head = {};
+/** @type {import('./ui/preview.js').RenderedIcon[]} */
+let lastIcons = [];
 /** Increases on every render so slow encodes for old designs are dropped. */
 let generation = 0;
 
@@ -36,13 +45,31 @@ const encode = debounce(async (/** @type {import('./ui/preview.js').RenderedIcon
   try {
     const images = await encodeImages(icons);
     if (gen !== generation) return;
-    files = images;
-    renderFileList(fileList, files, saveFile);
+    imageFiles = images;
+    showFiles();
   } catch (error) {
     if (gen !== generation) return;
     showToast(error instanceof Error ? error.message : 'Could not create the files', 'bad');
   }
 }, 180);
+
+/** Every file in the set: images first, then the manifest and tags. */
+function allFiles() {
+  return [...imageFiles, ...textFiles(head)];
+}
+
+function showFiles() {
+  if (imageFiles.length) renderFileList(fileList, allFiles(), saveFile);
+}
+
+/** Re-reads the site details and refreshes everything that uses them. */
+function updateHead() {
+  head = readHead(headForm);
+  tagsCode.textContent = linkTags(head);
+  manifestCode.textContent = manifestJson(head);
+  if (lastIcons.length) renderTabs(lastIcons, displayName(head));
+  showFiles();
+}
 
 /** @param {import('./ui/export.js').OutputFile} file */
 function saveFile(file) {
@@ -60,7 +87,8 @@ function render() {
   const { master, icons } = renderSet(design, source, MASTER_SIZE);
   paint(masterCanvas, master);
   renderStrip(sizeStrip, icons);
-  renderTabs(icons, 'My Website');
+  lastIcons = icons;
+  renderTabs(icons, displayName(head));
   generation += 1;
   fileList.setAttribute('aria-busy', 'true');
   encode(icons, generation);
@@ -100,6 +128,8 @@ function designNote() {
 function update() {
   design = readDesign(form, design);
   updateControls(form, design);
+  followBackground(headForm, design.bgColor);
+  updateHead();
   scheduleRender();
 }
 
@@ -164,6 +194,28 @@ document.getElementById('image-remove')?.addEventListener('click', () => {
   announce('Image removed.');
   /** @type {HTMLElement} */ (document.querySelector('.file-btn input')).focus();
 });
+
+bindColorFields(headForm, updateHead);
+trackEdits(headForm);
+headForm.addEventListener('input', updateHead);
+headForm.addEventListener('change', updateHead);
+headForm.addEventListener('submit', (event) => event.preventDefault());
+
+/**
+ * @param {string} id
+ * @param {() => string} text
+ * @param {string} what
+ */
+function bindCopy(id, text, what) {
+  document.getElementById(id)?.addEventListener('click', async () => {
+    const ok = await copyText(text());
+    showToast(ok ? `${what} copied` : 'Copy failed. Select the text and copy it manually.', ok ? 'ok' : 'bad');
+    announce(ok ? `${what} copied to the clipboard.` : 'Copy failed.');
+  });
+}
+
+bindCopy('copy-tags', () => linkTags(head), 'Tags');
+bindCopy('copy-manifest', () => manifestJson(head), 'Manifest');
 
 document.getElementById('reset-design')?.addEventListener('click', () => {
   writeDesign(form, DEFAULT_DESIGN);

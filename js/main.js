@@ -1,4 +1,5 @@
 import { contrastRatio } from './lib/color.js';
+import { createZip } from './lib/zip.js';
 import { MASTER_SIZE } from './lib/sizes.js';
 import { formatBytes } from './lib/text.js';
 import { copyText, debounce, downloadFile, showToast } from './ui/dom.js';
@@ -20,6 +21,7 @@ const announcer = /** @type {HTMLElement} */ (document.getElementById('announcer
 const imageInfo = /** @type {HTMLElement} */ (document.getElementById('image-info'));
 const sizeStrip = /** @type {HTMLElement} */ (document.getElementById('size-strip'));
 const fileList = /** @type {HTMLElement} */ (document.getElementById('file-list'));
+const zipButton = /** @type {HTMLButtonElement} */ (document.getElementById('download-zip'));
 const headForm = /** @type {HTMLFormElement} */ (document.getElementById('head-form'));
 const tagsCode = /** @type {HTMLElement} */ (document.querySelector('#tags-code code'));
 const manifestCode = /** @type {HTMLElement} */ (document.querySelector('#manifest-code code'));
@@ -59,7 +61,22 @@ function allFiles() {
 }
 
 function showFiles() {
+  zipButton.disabled = imageFiles.length === 0;
   if (imageFiles.length) renderFileList(fileList, allFiles(), saveFile);
+}
+
+/** Packs the whole set into favicon-set.zip (stored, not compressed). */
+function saveZip() {
+  const set = allFiles();
+  if (!imageFiles.length) return;
+  try {
+    const zip = createZip(set.map((file) => ({ name: file.name, data: file.bytes })));
+    downloadFile(zip, 'favicon-set.zip', 'application/zip');
+    showToast(`Zip with ${set.length} files is downloading`);
+    announce(`Downloading favicon-set.zip with ${set.length} files.`);
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : 'Could not build the zip', 'bad');
+  }
 }
 
 /** Re-reads the site details and refreshes everything that uses them. */
@@ -213,6 +230,8 @@ function bindCopy(id, text, what) {
     announce(ok ? `${what} copied to the clipboard.` : 'Copy failed.');
   });
 }
+
+zipButton.addEventListener('click', saveZip);
 
 bindCopy('copy-tags', () => linkTags(head), 'Tags');
 bindCopy('copy-manifest', () => manifestJson(head), 'Manifest');

@@ -1,0 +1,33 @@
+{
+  "name": "favicon-generator",
+  "version": "1.0.0",
+  "description": "Make a complete favicon set from an image, text or emoji: PNG sizes, a multi-size favicon.ico, site.webmanifest and copy-ready link tags, zipped in your browser. No uploads.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "favicon",
+    "favicon generator",
+    "favicon.ico",
+    "apple-touch-icon",
+    "webmanifest",
+    "pwa icons",
+    "emoji favicon"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/favicon-generator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/favicon-generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/favicon-generator/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

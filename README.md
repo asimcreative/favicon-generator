@@ -1,5 +1,7 @@
 # Favicon Generator
 
+[![CI](https://github.com/asimcreative/favicon-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/favicon-generator/actions/workflows/ci.yml)
+
 **Turn an image, a few letters or an emoji into a complete favicon set: PNG sizes, a multi-size `favicon.ico`, `site.webmanifest` and copy-ready `<link>` tags, zipped in your browser.**
 
 No uploads, no sign-up, no tracking. Everything is drawn, encoded and zipped on your own device, and the page works offline once it has loaded.

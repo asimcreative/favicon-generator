@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Favicon Generator: PNG, favicon.ico and webmanifest from an image, text or emoji</title>
-  <meta name="description" content="Make a complete favicon set from an image, text or emoji. Download PNG sizes, a multi-size favicon.ico, site.webmanifest and the link tags as one zip. Runs entirely in your browser.">
+  <title>Favicon Generator: favicon.ico and PNG from Image or Text</title>
+  <meta name="description" content="Free favicon generator: turn an image, text or emoji into favicon.ico, PNG sizes, apple-touch-icon, site.webmanifest and link tags. No uploads.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -12,30 +12,102 @@
   <link rel="canonical" href="https://asimcreative.github.io/favicon-generator/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Favicon Generator">
-  <meta property="og:title" content="Favicon Generator: every favicon size, made in your browser">
-  <meta property="og:description" content="Turn an image, text or emoji into PNG favicons, a multi-size favicon.ico, site.webmanifest and copy-ready link tags. Free, open source, no uploads.">
+  <meta property="og:title" content="Favicon Generator: favicon.ico and PNG from Image or Text">
+  <meta property="og:description" content="Free favicon generator: turn an image, text or emoji into favicon.ico, PNG sizes, apple-touch-icon, site.webmanifest and link tags. No uploads.">
   <meta property="og:url" content="https://asimcreative.github.io/favicon-generator/">
   <meta property="og:image" content="https://asimcreative.github.io/favicon-generator/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Favicon Generator: rounded icon tiles at several sizes on a dark green background">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Favicon Generator: every favicon size, made in your browser">
-  <meta name="twitter:description" content="PNG sizes, a multi-size favicon.ico, site.webmanifest and link tags from an image, text or emoji. No uploads.">
+  <meta name="twitter:title" content="Favicon Generator: favicon.ico and PNG from Image or Text">
+  <meta name="twitter:description" content="Free favicon generator: turn an image, text or emoji into favicon.ico, PNG sizes, apple-touch-icon, site.webmanifest and link tags. No uploads.">
   <meta name="twitter:image" content="https://asimcreative.github.io/favicon-generator/assets/og-image.png">
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Favicon Generator",
-      "url": "https://asimcreative.github.io/favicon-generator/",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Favicon Generator",
+    "url": "https://asimcreative.github.io/favicon-generator/",
+    "description": "Free favicon generator: turn an image, text or emoji into favicon.ico, PNG sizes, apple-touch-icon, site.webmanifest and link tags. No uploads.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "image": "https://asimcreative.github.io/favicon-generator/assets/og-image.png",
+    "codeRepository": "https://github.com/asimcreative/favicon-generator",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": [
+        "https://github.com/asimcreative",
+        "https://www.linkedin.com/in/asimcreative"
+      ]
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this favicon generator free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free and open source under the MIT license, with no sign-up, no watermark and no tracking. Everything is drawn, encoded and zipped in your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which files are in the zip?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "favicon.ico (16, 32 and 48 px), favicon-16x16.png, favicon-32x32.png, favicon-48x48.png, apple-touch-icon.png (180 px), android-chrome-192x192.png, android-chrome-512x512.png, site.webmanifest and favicon-tags.html."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my image uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The image is decoded and drawn by your own browser, the PNG and ICO files are encoded on your device, and the zip is assembled in memory. There is no server, no analytics and no tracking. Once the page has loaded it works offline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the Apple touch icon always a square?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "iPhone and iPad round the corners themselves and fill transparent areas with black, so apple-touch-icon.png is always drawn as a solid square using your background colour."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I still need favicon.ico?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Browsers and crawlers still request /favicon.ico on their own, so keeping one at your site root avoids a 404. This tool packs 16, 32 and 48 px PNG images into a single ICO file, which every current browser and Windows since Vista can read."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the zip use no compression?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PNG files are already compressed, so the zip stores them as they are. That keeps the zip writer tiny and fast, and the download is only slightly larger than the files themselves."
+        }
+      }
+    ]
+  }
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -104,11 +176,12 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Favicon Generator</p>
-      <h1 id="hero-title">Every favicon size, <span class="accent">made in your browser</span></h1>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free, open source, no uploads</p>
+      <h1 id="hero-title">Favicon <span class="accent">Generator</span></h1>
       <p class="lede">
-        Start from an image, a few letters or an emoji. Get the PNG sizes, a multi-size
-        <code>favicon.ico</code>, a <code>site.webmanifest</code> and the <code>&lt;link&gt;</code> tags, ready to drop into any site.
+        A free favicon generator that turns an image, a few letters or an emoji into every favicon size: PNG icons,
+        a multi-size <code>favicon.ico</code>, an Apple touch icon, a <code>site.webmanifest</code> and the
+        <code>&lt;link&gt;</code> tags, ready to drop into any site.
       </p>
       <ul class="chips" aria-label="Highlights">
         <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> No uploads, nothing leaves your browser</li>
@@ -389,28 +462,33 @@
         </li>
       </ol>
 
-      <h2 class="faq-title">Questions</h2>
+      <h2 class="faq-title" id="faq-title">About this tool and FAQ</h2>
+      <p class="faq-about">Favicon Generator is a free, open-source web tool by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. It draws your icon once at 512 px, scales it down cleanly to every size, and writes the ICO, PNG, manifest and zip files with small built-in modules, all inside your browser.</p>
       <div class="faq">
-        <details>
-          <summary>Which files are in the zip?</summary>
+        <div class="faq-item">
+          <h3>Is this favicon generator free?</h3>
+          <p>Yes. It is free and open source under the MIT license, with no sign-up, no watermark and no tracking. Everything is drawn, encoded and zipped in your browser.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which files are in the zip?</h3>
           <p><code>favicon.ico</code> (16, 32 and 48 px), <code>favicon-16x16.png</code>, <code>favicon-32x32.png</code>, <code>favicon-48x48.png</code>, <code>apple-touch-icon.png</code> (180 px), <code>android-chrome-192x192.png</code>, <code>android-chrome-512x512.png</code>, <code>site.webmanifest</code> and <code>favicon-tags.html</code>.</p>
-        </details>
-        <details>
-          <summary>Is my image uploaded anywhere?</summary>
+        </div>
+        <div class="faq-item">
+          <h3>Is my image uploaded anywhere?</h3>
           <p>No. The image is decoded and drawn by your own browser, the PNG and ICO files are encoded on your device, and the zip is assembled in memory. There is no server, no analytics and no tracking. Once the page has loaded it works offline.</p>
-        </details>
-        <details>
-          <summary>Why is the Apple touch icon always a square?</summary>
+        </div>
+        <div class="faq-item">
+          <h3>Why is the Apple touch icon always a square?</h3>
           <p>iPhone and iPad round the corners themselves and fill transparent areas with black, so <code>apple-touch-icon.png</code> is always drawn as a solid square using your background colour.</p>
-        </details>
-        <details>
-          <summary>Do I still need favicon.ico?</summary>
+        </div>
+        <div class="faq-item">
+          <h3>Do I still need favicon.ico?</h3>
           <p>Browsers and crawlers still request <code>/favicon.ico</code> on their own, so keeping one at your site root avoids a 404. This tool packs 16, 32 and 48 px PNG images into a single ICO file, which every current browser and Windows since Vista can read.</p>
-        </details>
-        <details>
-          <summary>Why does the zip use no compression?</summary>
+        </div>
+        <div class="faq-item">
+          <h3>Why does the zip use no compression?</h3>
           <p>PNG files are already compressed, so the zip stores them as they are. That keeps the zip writer tiny and fast, and the download is only slightly larger than the files themselves.</p>
-        </details>
+        </div>
       </div>
     </section>
   </main>

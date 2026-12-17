@@ -1,14 +1,14 @@
-# Favicon Generator
+# Favicon Generator: free online favicon.ico, PNG and webmanifest maker from an image, text or emoji
 
-[![CI](https://github.com/asimcreative/favicon-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/favicon-generator/actions/workflows/ci.yml)
-
-**Turn an image, a few letters or an emoji into a complete favicon set: PNG sizes, a multi-size `favicon.ico`, `site.webmanifest` and copy-ready `<link>` tags, zipped in your browser.**
-
-No uploads, no sign-up, no tracking. Everything is drawn, encoded and zipped on your own device, and the page works offline once it has loaded.
+Favicon Generator is a free, open-source web tool for site owners and developers that turns an image, a few letters or an emoji into a complete favicon set: PNG sizes, a multi-size `favicon.ico`, an Apple touch icon, `site.webmanifest` and copy-ready `<link>` tags, zipped in your browser. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 **Live demo:** https://asimcreative.github.io/favicon-generator/
 
-![Favicon Generator social preview](assets/og-image.png)
+[![CI](https://github.com/asimcreative/favicon-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/favicon-generator/actions/workflows/ci.yml)
+
+No uploads, no sign-up, no tracking. Everything is drawn, encoded and zipped on your own device, and the page works offline once it has loaded.
+
+![Favicon Generator with the design controls on the left and a large icon preview, every pixel size and browser tab mock-ups on the right](docs/screenshot.png)
 
 ## Features
 
@@ -51,6 +51,28 @@ No uploads, no sign-up, no tracking. Everything is drawn, encoded and zipped on 
 <meta name="theme-color" content="#00dca0">
 ```
 
+## FAQ
+
+### Is this favicon generator free?
+
+Yes. It is free and open source under the MIT license, with no sign-up, no watermark and no tracking. Everything is drawn, encoded and zipped in your browser.
+
+### Which files does it create?
+
+`favicon.ico` (16, 32 and 48 px), `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png` (180 px), `android-chrome-192x192.png`, `android-chrome-512x512.png`, `site.webmanifest` and `favicon-tags.html`, each on its own or together as `favicon-set.zip`.
+
+### Is my image uploaded anywhere?
+
+No. The image is decoded and drawn by your own browser, the PNG and ICO files are encoded on your device and the zip is assembled in memory. There is no server, no analytics and no tracking.
+
+### How do I add the favicon to my website?
+
+Upload the files to your site root (or the icon folder you set) and paste the tags from `favicon-tags.html` into the `<head>` of every page, as shown in [How to use](#how-to-use).
+
+### Do I still need favicon.ico?
+
+Browsers and crawlers still request `/favicon.ico` on their own, so keeping one at your site root avoids a 404. This tool packs 16, 32 and 48 px PNG images into a single ICO file.
+
 ## Run locally
 
 It is a static page with plain HTML, CSS and JavaScript modules. There is no build step and no runtime dependency.
@@ -82,6 +104,7 @@ favicon-generator/
 ├── assets/
 │   ├── favicon.svg       Icon for this page
 │   └── og-image.png      Social preview image
+├── docs/screenshot.png   Screenshot used in this README
 ├── js/
 │   ├── main.js           Wires the page together
 │   ├── lib/              Pure logic, no DOM, unit tested

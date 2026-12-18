@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- With a relative icon folder such as `./icons`, `site.webmanifest` now lists the icons by file name. Browsers resolve manifest icon paths against the manifest's own URL, so the old `./icons/...` paths pointed at `icons/icons/...` and the home screen icons failed to load.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

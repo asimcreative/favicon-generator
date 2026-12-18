@@ -68,13 +68,17 @@ function resolve(options = {}) {
  */
 export function buildManifest(options = {}) {
   const o = resolve(options);
+  // Browsers resolve manifest icon URLs against the manifest's own URL, not
+  // the page. The manifest sits in the icon folder, so a relative folder
+  // such as "./icons/" must not be repeated inside it.
+  const prefix = o.basePath.startsWith('.') ? '' : o.basePath;
   return {
     name: o.name,
     short_name: o.shortName,
     icons: MANIFEST_SIZES.map((size) => {
       const icon = iconForSize(size);
       if (!icon) throw new Error(`No PNG icon for manifest size ${size}`);
-      return { src: o.basePath + icon.file, sizes: `${size}x${size}`, type: 'image/png' };
+      return { src: prefix + icon.file, sizes: `${size}x${size}`, type: 'image/png' };
     }),
     theme_color: o.themeColor,
     background_color: o.backgroundColor,

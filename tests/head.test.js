@@ -61,6 +61,18 @@ test('buildManifest with options', () => {
   assert.equal(manifest.icons[0].src, '/icons/android-chrome-192x192.png');
 });
 
+test('buildManifest keeps icon paths relative to the manifest for relative folders', () => {
+  for (const basePath of ['./icons', '../assets', '.']) {
+    const manifest = buildManifest({ basePath });
+    assert.deepEqual(manifest.icons.map((icon) => icon.src), ['android-chrome-192x192.png', 'android-chrome-512x512.png'], basePath);
+    // The manifest and the icons share a folder, so each src must resolve to the icon next to the manifest.
+    const manifestUrl = new URL(linkTags({ basePath }).match(/rel="manifest" href="([^"]+)"/)[1], 'https://example.com/blog/post/');
+    const iconUrl = new URL(manifest.icons[0].src, manifestUrl);
+    assert.equal(iconUrl.href, new URL(`${normalizeBasePath(basePath)}android-chrome-192x192.png`, 'https://example.com/blog/post/').href, basePath);
+  }
+  assert.equal(buildManifest({ basePath: 'https://cdn.example.com/brand' }).icons[0].src, 'https://cdn.example.com/brand/android-chrome-192x192.png');
+});
+
 test('invalid colours and display modes fall back', () => {
   const manifest = buildManifest({ themeColor: 'green', backgroundColor: '', display: 'kiosk' });
   assert.equal(manifest.theme_color, '#ffffff');

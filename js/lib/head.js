@@ -24,13 +24,18 @@ export const DEFAULT_NAME = 'My Website';
 /**
  * Turns whatever the visitor typed for the icon folder into a prefix that
  * ends in "/". Absolute URLs and "./" style relative paths are kept as they
- * are; a bare folder name is treated as a folder at the site root.
+ * are; a bare folder name is treated as a folder at the site root. Spaces,
+ * "?" and "#" in a folder name are percent-encoded.
  *
  * @param {string | undefined} input
  * @returns {string}
  */
 export function normalizeBasePath(input) {
-  let path = String(input ?? '').trim().replace(/\\/g, '/').replace(/[\s"'<>`]/g, '');
+  let path = String(input ?? '')
+    .trim()
+    .replace(/\\/g, '/')
+    .replace(/["'<>`]/g, '')
+    .replace(/[\s?#]/g, (ch) => encodeURIComponent(ch));
   if (path === '') return '/';
 
   const url = /^([a-z][a-z0-9+.-]*:)?\/\//i.exec(path);

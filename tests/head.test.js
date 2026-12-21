@@ -28,6 +28,10 @@ test('normalizeBasePath', () => {
   assert.equal(normalizeBasePath('https://cdn.example.com//img'), 'https://cdn.example.com/img/');
   assert.equal(normalizeBasePath('//cdn.example.com'), '//cdn.example.com/');
   assert.equal(normalizeBasePath('/x"><script>'), '/xscript/');
+  assert.equal(normalizeBasePath(' my icons '), '/my%20icons/');
+  assert.equal(normalizeBasePath('/my%20icons'), '/my%20icons/');
+  assert.equal(normalizeBasePath('/c#/what?'), '/c%23/what%3F/');
+  assert.equal(normalizeBasePath('https://cdn.example.com/brand kit'), 'https://cdn.example.com/brand%20kit/');
 });
 
 test('buildManifest with defaults', () => {

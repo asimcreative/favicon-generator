@@ -138,6 +138,8 @@ export function bindColorFields(form, onChange) {
       const hex = normalizeHex(text.value);
       text.value = hex ?? swatch.value;
       text.removeAttribute('aria-invalid');
+      // The last valid colour came back without an input event, so say so.
+      if (!hex) onChange();
     });
   });
 }

@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Leaving the theme or splash colour field with an unfinished value such as `#12345` put the last valid colour back in the field, but the tags, the manifest and the zip kept `#ffffff`. They now match the field again.
 - With a relative icon folder such as `./icons`, `site.webmanifest` now lists the icons by file name. Browsers resolve manifest icon paths against the manifest's own URL, so the old `./icons/...` paths pointed at `icons/icons/...` and the home screen icons failed to load.
 
 ## 1.0.0 - 2026-12-16

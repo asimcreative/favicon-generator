@@ -1,6 +1,6 @@
 {
   "name": "favicon-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make a complete favicon set from an image, text or emoji: PNG sizes, a multi-size favicon.ico, site.webmanifest and copy-ready link tags, zipped in your browser. No uploads.",
   "type": "module",
   "private": true,

@@ -35,6 +35,8 @@ test('formatBytes', () => {
   assert.equal(formatBytes(1024), '1 KB');
   assert.equal(formatBytes(1536), '1.5 KB');
   assert.equal(formatBytes(5 * 1024 * 1024), '5 MB');
+  assert.equal(formatBytes(1024 * 1024 - 1), '1 MB');
+  assert.equal(formatBytes(1024 * 1024 - 1024), '1023 KB');
   assert.equal(formatBytes(-1), '');
   assert.equal(formatBytes(Number.NaN), '');
 });

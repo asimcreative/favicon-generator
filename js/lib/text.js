@@ -66,6 +66,7 @@ export function formatBytes(bytes) {
   const n = Number(bytes);
   if (!Number.isFinite(n) || n < 0) return '';
   if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1).replace(/\.0$/, '')} KB`;
+  // 1048575 bytes is 1023.999 KB, which rounds to "1024.0": show it as MB instead.
+  if (n < 1024 * 1024 && (n / 1024).toFixed(1) !== '1024.0') return `${(n / 1024).toFixed(1).replace(/\.0$/, '')} KB`;
   return `${(n / (1024 * 1024)).toFixed(1).replace(/\.0$/, '')} MB`;
 }
